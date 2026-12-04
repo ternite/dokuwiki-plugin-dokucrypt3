@@ -4,8 +4,8 @@
 description: A plugin to support client side cryptography
 author     : Scott Moser (smoser@brickies.net), maintained by Thomas Schäfer (thomas@hilbershome.de)
 type       : admin
-lastupdate : 2025-10-15
-compatible : Hogfather, Igor, Jack Jackrum, Kaos, Librarian
+lastupdate : 2026-12-04
+compatible : Hogfather, Igor, Jack Jackrum, Kaos, Librarian, Mort
 depends    : 
 conflicts  : aceeditor, fastwiki,
 similar    : dokucrypt, dokucrypt2, encryptedpasswords
@@ -42,6 +42,7 @@ The Javascrypt (http://www.fourmilab.ch/javascrypt/) library is used for encrypt
 ===== Releases =====
 
   * 2025-10-15: Release of dokucrypt3, which has originally been an internal fork of dokucrypt2 with massive changes to the way encryption is handled. The resulting pull request would not be merged into the base repository (due to maintenance effort). So a new github repository `dokucrypt3` was created based on dokucrypt2 and the new encryption engine.
+  * 2026-12-04: The Dokuwiki edit form reported the message 'Security token did not match. Please reload the page and try again.' because no security token was passed along the Ajax query.
 
 ===== Usage =====
 
