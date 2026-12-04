@@ -93,12 +93,16 @@ function decryptEditSetup(msg) {
     dw_locktimer.refresh = function(){
 
         var now = new Date(),
-                params = 'call=lock&id=' + dw_locktimer.pageid + '&';
+                params = 'call=lock&id=' + dw_locktimer.pageid;
 
             // refresh every half minute only
             if(now.getTime() - dw_locktimer.lasttime.getTime() <= 30*1000) {
                 return;
             }
+
+            params += '&sectok=' + encodeURIComponent(
+                jQuery('#dw__editform').find('input[name=sectok]').val() || ''
+            );
 
             // POST everything necessary for draft saving
             if(dw_locktimer.draft && jQuery('#dw__editform').find('textarea[name=wikitext]').length > 0){
@@ -109,7 +113,7 @@ function decryptEditSetup(msg) {
                 if (hasUnencryptedSecrets()) { return(false); }
                 // *** END dokucrypt modified code
 
-                params += jQuery('#dw__editform').find(dw_locktimer.fieldsToSaveAsDraft.join(', ')).serialize();
+                params += '&' + jQuery('#dw__editform').find(dw_locktimer.fieldsToSaveAsDraft.join(', ')).serialize();
             }
 
             jQuery.post(
